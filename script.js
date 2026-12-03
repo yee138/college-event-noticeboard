@@ -90,3 +90,26 @@ eventForm.addEventListener("submit", (e) => {
 
 // Initial render on page load
 renderEvents(events);
+
+// ================= PART B: Real-Time Search & Category Filter =================
+function applyFilters() {
+  const query = searchInput.value.trim().toLowerCase();
+  const selectedCategory = filterCategory.value;
+
+  const filtered = events.filter((ev) => {
+    const matchesSearch =
+      ev.title.toLowerCase().includes(query) ||
+      ev.club.toLowerCase().includes(query) ||
+      ev.venue.toLowerCase().includes(query);
+
+    const matchesCategory =
+      selectedCategory === "All" || ev.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  renderEvents(filtered);
+}
+
+searchInput.addEventListener("input", applyFilters);
+filterCategory.addEventListener("change", applyFilters);
