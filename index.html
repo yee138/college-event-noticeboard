@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse | College Event & Club Noticeboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Hero Banner -->
+  <header class="hero">
+    <div class="container">
+      <nav class="navbar">
+        <span class="logo">CampusPulse</span>
+        <span class="tagline">Student Clubs &amp; Campus Portal</span>
+      </nav>
+      <div class="hero-content">
+        <h1>College Event &amp; Club Noticeboard</h1>
+        <p>Discover upcoming hackathons, technical workshops, cultural fests, and sports tournaments across campus.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Post New Event Form -->
+    <section class="form-card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Post a New Event</h2>
+      <form id="event-form">
+        <div class="form-group">
+          <label for="title">Event Title</label>
+          <input type="text" id="title" placeholder="e.g., Cloud &amp; DevOps Bootcamp" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="club">Club Name</label>
+            <input type="text" id="club" placeholder="e.g., Coding Club" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="Workshop">Workshop</option>
+              <option value="Hackathon">Hackathon</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="venue">Venue</label>
+            <input type="text" id="venue" placeholder="e.g., Main Seminar Hall" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Publish Event</button>
+      </form>
+    </section>
+
+    <!-- Noticeboard Section (Filter + Cards) -->
+    <section class="board-section" aria-labelledby="board-heading">
+      <div class="board-header">
+        <div>
+          <h2 id="board-heading">Upcoming Campus Events</h2>
+          <p id="event-count" class="event-count">Showing 3 events</p>
+        </div>
+
+        <!-- Live Search & Category Filter -->
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by title, club, or venue..."
+            aria-label="Search events"
+          />
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Event Cards Grid -->
+      <div id="events-grid" class="events-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CampusPulse Noticeboard &bull; Built with HTML, CSS, JavaScript &amp; Git</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
